@@ -1,0 +1,236 @@
+Agenda:
+1. Introduction to AI Assisted Software Development
+
+SDLC(Software development life cycle)
+
+1.Requirement gathering
+2.Design(UI/UX)-High level design, low level design,     	        database design
+3.Development(Coding)
+4.Testing - unit testing, Integration testing , System 	    testing, UAT(User acceptance testing)
+5.Deployment
+
+Agile Software Development
+
+Ai
+
+1.Machine learning - Classification , Regression, 		     Clustering
+
+2.Deep Learning - Generative Ai
+
+NLP(natural language processing)
+
+Generative Ai - Text , image , audio, video ,Code, 		pdf's etc
+
+
+
+Data,Computing power,Availability,open source models
+
+
+Hands-on
+1. Understanding working of Generative AI
+https://poloclub.github.io/transformer-explainer/
+Architecture of Generative AI - transformer architecture
+
+LLM - Large Language Model
+
+prompt - What is AI Assisted Software Development
+Words->Token
+What - 100
+is - 20
+AI - 1000
+Assisted - 1200
+Token - > numerical represention - Embedding
+Vector - [1.3,5.6,4.6]
+
+List commercial and open source large language models based on their usage
+
+Cohere
+https://cohere.com/
+Sign Up
+Login
+API Key - Copy API key
+Playground
+System
+User
+
+import cohere
+
+co = cohere.ClientV2(api_key="<YOUR_API_KEY>")
+
+response = co.chat(
+    messages=[
+        {
+            "role": "system",
+            "content": "You are an Helpful assitant"
+        },
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "Who are you"
+                }
+            ]
+        },
+        {
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "thinking",
+                    "thinking": "The user asks \"Who are you\". We should respond as an assistant, describing role, capabilities, etc. No policy violation. Provide friendly answer."
+                },
+                {
+                    "type": "text",
+                    "text": "I'm Command, a Cohere-powered language model, designed to offer comprehensive and accurate responses. I can help with a wide range of tasks, such as answering questions, generating text, providing explanations, brainstorming ideas, and assisting with problem‑solving across many topics. My goal is to be clear, helpful, and respectful in all interactions.\n\nIf you have a specific question or need assistance with something, just let me know and I’ll do my best to help!"
+                }
+            ]
+        }
+    ],
+    thinking={
+          "type": "enabled"
+        },
+    temperature=0.6,
+    model="command-a-plus-05-2026",
+)
+
+print(response)
+
+
+
+Steps:
+1. create aiassitws folder
+2. create handson folder inside aiassitws folder
+3. Open handson folder in visual studio code
+
+python 1-coherechat.py
+pip install cohere
+setting path
+
+C:\Users\lenovo\AppData\Local\Programs\Python\Python312
+C:\Users\lenovo\AppData\Local\Programs\Python\Python312\Scripts
+
+Windows search - edit
+System Environment Variable
+path
+
+Prompt 2
+create 2-coherechatbot.py 
+by referring to 1-coherechat.py. 
+Create a command line chatbot, 
+so that it can answer any question continuously
+
+Prompt 3
+create 3-coherechatbotweb.py 
+by referring to 2-coherechat.py. 
+Create a webbased chatbot using streamlit
+
+set the apikey properly
+
+pip install streamlit
+
+to run streamlit program
+
+streamlit run 3-coherechatbotweb.py 
+
+RAG - Retrieval Augmented Generation
+
+https://www.geeksforgeeks.org/nlp/what-is-retrieval-augmented-generation-rag/
+
+open - https://bmsit.ac.in/our-founders.php
+
+copy text content..paste it in a word document
+convert this into pdf. Save it as bmsaboutus.pdf
+
+Vector database
+chromadb
+
+Prompt 4:
+
+create 4-bmschatbot.py. This is rag based chatbot. It uses cohere,chromadb and streamlit.
+I should be able to upload documents preferably pdf's related to my organization. Post that any question to be answered based the document uploaded.
+
+pip install streamlit cohere chromadb pypdf
+
+streamlit run 4-bmschatbot.py
+
+Assignment:
+
+1. Create a RAG based chatbot for Make In India. This chatbot should help citizens of india to know more about Make in india program,its benefit and policies.
+Home page of the chatbot should have images related to make in india program.
+Information related to make in india may be uploaded using pdf,txt,excel or word document.
+Bot should be able to answer by looking into multiple documents that are uploaded
+
+create .env file 
+add add cohere api key inside it
+COHERE_API_KEY=75wRwfZATAeqGNKv4OBkqHFic64rfcXuvRCqLXjU
+
+modify 1-coherechat.py so that COHERE_API_KEY can be read from .env file
+
+pip install python-dotenv
+
+
+Virtual Environment
+
+Tools and agents
+Traditional LLM
+Tool enabled LLM
+AI agent
+
+Langchain
+
+1. I want to create a SimpleMathCalculator agent using langchain and cohere.
+Create 5-SimplMathCalculatorAgent.py
+
+pip install langchain langchain-cohere python-dotenv
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
