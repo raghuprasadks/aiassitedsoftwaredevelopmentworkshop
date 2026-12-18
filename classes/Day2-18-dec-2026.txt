@@ -1,0 +1,130 @@
+Agenda:
+1. Recap
+Software Development Life Cycle (SDLC)
+SAD
+TMC
+S-System Engineering - Hardware + Software - 
+SRS - Software Requirement Specification
+FRS - Functional Requirement Specification
+A-Analysis
+D-Design - 
+Wireframe/prototype
+UML Diagrams
+High Level Design
+Low Level Design
+C-Coding
+T-Testing - Test plan,Test Case
+I want to test sign up functionality of amazon. Can you write a test case for it
+M-Maintenance
+2. Application Programming Interface(API)
+Web Service
+REST Web Service (Representational State Transfer)
+Fake REST Service - jsonplaceholder
+
+JSON - Java Script Object Notation
+
+
+student={
+id:1,
+name:"ravi",
+course:"BTech",
+Branch:"CSE",
+Semester:3
+}
+
+students=[
+{
+id:1,
+name:"ravi",
+course:"BTech",
+Branch:"CSE",
+Semester:3
+},
+{
+id:2,
+name:"rajani",
+course:"BTech",
+Branch:"CSE",
+Semester:3
+}
+
+]
+
+Java Script Object Notation
+
+students=[
+{
+"id":1,
+"name":"ravi",
+"course":"BTech",
+"Branch":"CSE",
+"Semester":3
+},
+{
+id:2,
+name:"rajani",
+course:"BTech",
+Branch:"CSE",
+Semester:3
+}
+
+]
+
+AJAX - Asynchronous Java Script And XML
+
+CRUD - Create Read Update Delete
+
+HTTP Methods
+
+Get (Read) - https://jsonplaceholder.typicode.com/todos
+Get by id -https://jsonplaceholder.typicode.com/todos/1
+Post (Create)-
+Update (put)
+Delete - 
+
+Create api folder
+open in visual studio code
+ 
+Create web application using 
+html,css,javascript and ajax
+to display todos using
+https://jsonplaceholder.typicode.com/posts
+weather
+open-meteo.com/v1/forecast&latitude=13.1340762&longitude=77.5667772
+
+https://api.open-meteo.com/v1/forecast?
+
+13.1340762,77.5667772
+
+
+create weatherapp.html to display weather of a particular location using https://api.open-meteo.com/v1/forecast
+Ask user to enter the name of the location.You can use 
+html,css,js and ajax
+
+
+to run on a webserver
+install liveserver extension
+http://127.0.0.1:32252/weatherapp.html
+
+Develop a web application to display stock price
+of any company in india as per National Stock Exchange
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+3. Tools
+4. Agents
+5. Model Context Protocol(MCP)
+6. Agentic AI

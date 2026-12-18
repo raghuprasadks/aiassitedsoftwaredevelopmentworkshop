@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Look up current weather conditions for a location."
+    />
+    <title>Weather, where you are</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #233044;
+        background: #f1f5fb;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 80% 5%, #dceaff 0, transparent 34rem),
+          #f1f5fb;
+      }
+
+      .page {
+        width: min(100% - 36px, 680px);
+        margin: 0 auto;
+        padding: 76px 0 36px;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: #537bc0;
+        font-size: 0.72rem;
+        font-weight: 750;
+        letter-spacing: 0.15em;
+      }
+
+      h1 {
+        margin: 0;
+        color: #1d2b40;
+        font-size: clamp(2.4rem, 8vw, 3.5rem);
+        font-weight: 760;
+        letter-spacing: -0.065em;
+        line-height: 1.05;
+      }
+
+      .intro {
+        margin: 14px 0 28px;
+        color: #758197;
+        font-size: 0.98rem;
+      }
+
+      .search-panel,
+      .weather-card {
+        border: 1px solid #e4eaf3;
+        border-radius: 20px;
+        background: rgb(255 255 255 / 90%);
+        box-shadow: 0 18px 50px rgb(34 53 82 / 7%);
+      }
+
+      .search-panel {
+        padding: 22px;
+      }
+
+      .search-form label {
+        display: block;
+        margin-bottom: 10px;
+        color: #36445a;
+        font-size: 0.86rem;
+        font-weight: 650;
+      }
+
+      .search-controls {
+        display: flex;
+        gap: 10px;
+      }
+
+      .search-controls input {
+        width: 100%;
+        min-width: 0;
+        padding: 13px 15px;
+        border: 1px solid #dfe5ef;
+        border-radius: 11px;
+        outline: none;
+        background: #fff;
+        color: #243248;
+        font: inherit;
+      }
+
+      .search-controls input:focus {
+        border-color: #638bd0;
+        box-shadow: 0 0 0 3px rgb(99 139 208 / 15%);
+      }
+
+      .search-controls button {
+        flex: 0 0 auto;
+        padding: 0 20px;
+        border: 0;
+        border-radius: 11px;
+        background: #416fb8;
+        color: #fff;
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+        transition: background-color 150ms ease;
+      }
+
+      .search-controls button:hover {
+        background: #345fa4;
+      }
+
+      .search-controls button:disabled {
+        cursor: wait;
+        opacity: 0.7;
+      }
+
+      .status {
+        min-height: 22px;
+        margin: 13px 2px 0;
+        color: #748197;
+        font-size: 0.84rem;
+      }
+
+      .status.error {
+        color: #b44351;
+      }
+
+      .weather-card {
+        overflow: hidden;
+        margin-top: 20px;
+      }
+
+      .weather-card[hidden] {
+        display: none;
+      }
+
+      .weather-main {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 27px;
+        background: linear-gradient(130deg, #f8fbff, #edf4ff);
+      }
+
+      .location-name {
+        margin: 0;
+        color: #24334a;
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+      }
+
+      .location-meta {
+        margin: 6px 0 0;
+        color: #7a879a;
+        font-size: 0.83rem;
+      }
+
+      .condition {
+        margin: 20px 0 0;
+        color: #58677c;
+        font-size: 0.95rem;
+      }
+
+      .temperature {
+        flex: 0 0 auto;
+        color: #274c82;
+        font-size: clamp(3.2rem, 12vw, 5rem);
+        font-weight: 650;
+        letter-spacing: -0.08em;
+        line-height: 1;
+      }
+
+      .weather-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        background: #edf0f5;
+      }
+
+      .detail {
+        min-height: 83px;
+        padding: 17px 22px;
+        background: #fff;
+      }
+
+      .detail-label {
+        display: block;
+        margin-bottom: 7px;
+        color: #8993a3;
+        font-size: 0.73rem;
+      }
+
+      .detail-value {
+        color: #36445a;
+        font-size: 0.95rem;
+        font-weight: 650;
+      }
+
+      .attribution {
+        margin: 18px 0 0;
+        color: #98a1af;
+        font-size: 0.75rem;
+        text-align: center;
+      }
+
+      @media (max-width: 480px) {
+        .page {
+          padding-top: 48px;
+        }
+
+        .search-panel {
+          padding: 17px;
+        }
+
+        .search-controls {
+          flex-direction: column;
+        }
+
+        .search-controls button {
+          min-height: 46px;
+        }
+
+        .weather-main {
+          align-items: flex-start;
+          padding: 22px 19px;
+        }
+
+        .weather-details .detail {
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <p class="eyebrow">WEATHER LOOKUP</p>
+        <h1>Weather, where you are.</h1>
+        <p class="intro">Enter a city or town to see its current weather.</p>
+      </header>
+
+      <section class="search-panel" aria-label="Find weather by location">
+        <form id="search-form" class="search-form">
+          <label for="location-input">Location</label>
+          <div class="search-controls">
+            <input
+              id="location-input"
+              name="location"
+              type="search"
+              placeholder="For example, Tokyo"
+              autocomplete="off"
+              required
+            />
+            <button id="search-button" type="submit">Get weather</button>
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section
+        id="weather-card"
+        class="weather-card"
+        aria-label="Weather results"
+        hidden
+      >
+        <div class="weather-main">
+          <div>
+            <h2 id="location-name" class="location-name"></h2>
+            <p id="location-meta" class="location-meta"></p>
+            <p id="condition" class="condition"></p>
+          </div>
+          <div id="temperature" class="temperature"></div>
+        </div>
+        <div class="weather-details">
+          <div class="detail">
+            <span class="detail-label">Feels like</span>
+            <span id="feels-like" class="detail-value"></span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Humidity</span>
+            <span id="humidity" class="detail-value"></span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Wind</span>
+            <span id="wind" class="detail-value"></span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Today</span>
+            <span id="today-range" class="detail-value"></span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Sunrise</span>
+            <span id="sunrise" class="detail-value"></span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Sunset</span>
+            <span id="sunset" class="detail-value"></span>
+          </div>
+        </div>
+      </section>
+
+      <p class="attribution">Weather data by Open-Meteo</p>
+    </main>
+
+    <script>
+      const form = document.querySelector("#search-form");
+      const locationInput = document.querySelector("#location-input");
+      const searchButton = document.querySelector("#search-button");
+      const statusMessage = document.querySelector("#status");
+      const weatherCard = document.querySelector("#weather-card");
+      let activeRequest = null;
+      let searchVersion = 0;
+
+      function setStatus(message, isError) {
+        statusMessage.textContent = message;
+        statusMessage.classList.toggle("error", isError);
+      }
+
+      function requestJson(url, version, onSuccess, onFailure) {
+        const request = new XMLHttpRequest();
+        activeRequest = request;
+        request.open("GET", url);
+        request.responseType = "json";
+
+        request.addEventListener("load", () => {
+          if (version !== searchVersion) return;
+          if (request.status < 200 || request.status >= 300) {
+            onFailure(`The weather service returned HTTP ${request.status}.`);
+            return;
+          }
+          if (!request.response || typeof request.response !== "object") {
+            onFailure("The weather service returned an invalid response.");
+            return;
+          }
+          onSuccess(request.response);
+        });
+
+        request.addEventListener("error", () => {
+          if (version === searchVersion) {
+            onFailure("Could not connect to the weather service. Check your connection.");
+          }
+        });
+
+        request.addEventListener("timeout", () => {
+          if (version === searchVersion) {
+            onFailure("The request timed out. Please try again.");
+          }
+        });
+
+        request.timeout = 15000;
+        request.send();
+      }
+
+      function describeWeather(code) {
+        if (code === 0) return "Clear sky";
+        if (code === 1) return "Mainly clear";
+        if (code === 2) return "Partly cloudy";
+        if (code === 3) return "Overcast";
+        if (code === 45 || code === 48) return "Fog";
+        if ([51, 53, 55].includes(code)) return "Drizzle";
+        if ([56, 57].includes(code)) return "Freezing drizzle";
+        if ([61, 63, 65].includes(code)) return "Rain";
+        if ([66, 67].includes(code)) return "Freezing rain";
+        if ([71, 73, 75, 77].includes(code)) return "Snow";
+        if ([80, 81, 82].includes(code)) return "Rain showers";
+        if ([85, 86].includes(code)) return "Snow showers";
+        if ([95, 96, 99].includes(code)) return "Thunderstorm";
+        return "Conditions unavailable";
+      }
+
+      function formatTime(value) {
+        if (typeof value !== "string" || !value.includes("T")) return "—";
+        const time = value.split("T")[1];
+        const parts = time.split(":");
+        const hour = Number(parts[0]);
+        const minute = parts[1];
+        if (!Number.isFinite(hour) || !minute) return "—";
+        const suffix = hour >= 12 ? "PM" : "AM";
+        return `${hour % 12 || 12}:${minute} ${suffix}`;
+      }
+
+      function displayWeather(place, data) {
+        const current = data.current;
+        const daily = data.daily;
+        if (!current || !daily || !data.current_units || !data.daily_units) {
+          throw new Error("The weather service returned incomplete weather data.");
+        }
+
+        document.querySelector("#location-name").textContent = place.name;
+        document.querySelector("#location-meta").textContent = [
+          place.admin1,
+          place.country,
+        ].filter(Boolean).join(", ");
+        document.querySelector("#condition").textContent =
+          describeWeather(current.weather_code);
+        document.querySelector("#temperature").textContent =
+          `${Math.round(current.temperature_2m)}${data.current_units.temperature_2m}`;
+        document.querySelector("#feels-like").textContent =
+          `${Math.round(current.apparent_temperature)}${data.current_units.apparent_temperature}`;
+        document.querySelector("#humidity").textContent =
+          `${current.relative_humidity_2m}${data.current_units.relative_humidity_2m}`;
+        document.querySelector("#wind").textContent =
+          `${Math.round(current.wind_speed_10m)} ${data.current_units.wind_speed_10m}`;
+
+        const high = daily.temperature_2m_max && daily.temperature_2m_max[0];
+        const low = daily.temperature_2m_min && daily.temperature_2m_min[0];
+        document.querySelector("#today-range").textContent =
+          high === undefined || low === undefined
+            ? "—"
+            : `${Math.round(high)}° / ${Math.round(low)}°`;
+        document.querySelector("#sunrise").textContent = formatTime(
+          daily.sunrise && daily.sunrise[0]
+        );
+        document.querySelector("#sunset").textContent = formatTime(
+          daily.sunset && daily.sunset[0]
+        );
+        weatherCard.hidden = false;
+      }
+
+      function loadForecast(place, version) {
+        const params = new URLSearchParams({
+          latitude: place.latitude,
+          longitude: place.longitude,
+          current:
+            "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
+          daily: "temperature_2m_max,temperature_2m_min,sunrise,sunset",
+          timezone: "auto",
+          forecast_days: "1",
+        });
+        const url = `https://api.open-meteo.com/v1/forecast?${params.toString()}`;
+
+        requestJson(
+          url,
+          version,
+          (data) => {
+            if (version !== searchVersion) return;
+            try {
+              displayWeather(place, data);
+              setStatus("", false);
+            } catch (error) {
+              weatherCard.hidden = true;
+              setStatus(error.message, true);
+            } finally {
+              searchButton.disabled = false;
+            }
+          },
+          (message) => {
+            weatherCard.hidden = true;
+            setStatus(message, true);
+            searchButton.disabled = false;
+          }
+        );
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const location = locationInput.value.trim();
+        if (!location) {
+          setStatus("Enter a city or town to search.", true);
+          locationInput.focus();
+          return;
+        }
+
+        searchVersion += 1;
+        const version = searchVersion;
+        if (activeRequest) activeRequest.abort();
+        weatherCard.hidden = true;
+        searchButton.disabled = true;
+        setStatus("Finding location…", false);
+
+        const params = new URLSearchParams({
+          name: location,
+          count: "1",
+          language: "en",
+          format: "json",
+        });
+        const url = `https://geocoding-api.open-meteo.com/v1/search?${params.toString()}`;
+
+        requestJson(
+          url,
+          version,
+          (result) => {
+            const place = result.results && result.results[0];
+            if (
+              !place ||
+              !Number.isFinite(Number(place.latitude)) ||
+              !Number.isFinite(Number(place.longitude))
+            ) {
+              setStatus("No matching location found. Try another city or town.", true);
+              searchButton.disabled = false;
+              return;
+            }
+
+            setStatus("Loading weather…", false);
+            loadForecast(place, version);
+          },
+          (message) => {
+            setStatus(message, true);
+            searchButton.disabled = false;
+          }
+        );
+      });
+    </script>
+  </body>
+</html>
