@@ -1,8 +1,8 @@
 Agenda:
 1. Recap
 Software Development Life Cycle (SDLC)
-SAD
-TMC
+Shiromani Akali Dal (SAD)
+Trinamool Congress (TMC)
 S-System Engineering - Hardware + Software - 
 SRS - Software Requirement Specification
 FRS - Functional Requirement Specification
@@ -20,9 +20,7 @@ M-Maintenance
 Web Service
 REST Web Service (Representational State Transfer)
 Fake REST Service - jsonplaceholder
-
 JSON - Java Script Object Notation
-
 
 student={
 id:1,
@@ -108,6 +106,97 @@ http://127.0.0.1:32252/weatherapp.html
 
 Develop a web application to display stock price
 of any company in india as per National Stock Exchange
+
+
+AI Agents
+
+Langchain
+LangGraph
+LangSmith
+
+
+Create agents folder under programs folder
+1. Download all the programs which in git
+www.kaushalya.tech
+locate git link
+click repository
+click aiassitedsoftwaredevelopmentworkshop
+https://github.com/raghuprasadks/aiassitedsoftwaredevelopmentworkshop
+download all program from programs/agents
+copy to agents folder
+2. Open agents folder in visual studio code
+3. Install required libraries
+pip install -r requirements.txt
+create .env file
+keep your cohere api key
+COHERE_API_KEY=
+4. Run programs
+python 2-WeatherAgent.py
+5. Run StockAgent.py
+python 3-StockAgent.py
+6. Run 4-MultipleTool.py
+Type 'exit' or 'quit' to stop.
+You: what is weather in Bengaluru
+Agent: The weather in Bengaluru is currently overcast. The temperature is 27.0°C, with a relative humidity of 25% and a wind speed of 6.9 km/h.
+You: 4 add 5
+Agent: 4 + 5 = 9.
+You: price of wipro
+Agent: The latest price for Wipro Limited is 187.25 INR.
+You: 
+
+Prompts:
+1. I want to create a SimpleMathCalculator agent using langchain and cohere..Create 1-SimplMathCalculator.py
+2. Create 2-WeatherAgent.py This agent should ask user to input a location and should get weather from any freely available weather api which does not ask for any authentication key
+3. create 3-StockAgent.py This agent should ask user to input a company name. It should use any freely available stock market api for NSE in India. This should not use any authentication key
+4. Create 4-MultipleTool.py to demonstrate how an agent works with multiple tools.You can take any relevant use case
+
+Multiple Agents
+MCP - Model Context Protocol
+Agentic AI
+
+Run 5-MultiAgent.py
+
+MCP
+Create WeatherService.py
+Expose WeatherService.py using WeatherMCPServer.py
+Avail service using mcp client
+weathermcpclient
+
+python weather_mcp_cli.py
+
+Asynchronous
+
+
+1. Create MyHealth Agent Web Application.
+It should have a facility to upload the image of the 
+food which you take. It should process that image and
+specify the contents of the food in terms of carbohydrates,
+protein..etc..
+Suggest whether it is a healthy food or not or Suggest a healthy
+diet plan
+
+7. Run program 7-AgenticDemo.py
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
