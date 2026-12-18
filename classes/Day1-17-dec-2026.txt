@@ -180,8 +180,31 @@ Langchain
 
 1. I want to create a SimpleMathCalculator agent using langchain and cohere.
 Create 5-SimplMathCalculatorAgent.py
-
 pip install langchain langchain-cohere python-dotenv
+
+www.kaushalya.tech
+click on git
+repositories
+https://github.com/raghuprasadks/aiassitedsoftwaredevelopmentworkshop
+
+Assignment :
+Convert SimpleMathCalculatorAgent as a web application
+
+LLM's software development life cycle documents
+Requirements, design, prototype
+
+1. You are a software architect of BMS IT Engineering college. Your department head asked
+you to develop an application for learning management system.
+Create a requirement specification ,design and prototype
+
+
+
+
+
+
+
+
+
 
 
 

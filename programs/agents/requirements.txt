@@ -1,3 +1,5 @@
 langchain
 langchain-cohere
 python-dotenv
+mcp[cli]>=1.26,<2
+ddgs
